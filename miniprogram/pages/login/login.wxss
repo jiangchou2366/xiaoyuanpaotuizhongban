@@ -1,0 +1,86 @@
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 80rpx 40rpx;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60rpx;
+}
+
+.title {
+  font-size: 44rpx;
+  color: white;
+  font-weight: bold;
+}
+
+.tabs {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.tab {
+  flex: 1;
+  padding: 24rpx;
+  background: rgba(255, 255, 255, 0.3);
+  color: white;
+  text-align: center;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+}
+
+.tab.active {
+  background: white;
+  color: #667eea;
+  font-weight: bold;
+}
+
+.form-container {
+  background: white;
+  padding: 40rpx;
+  border-radius: 16rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.form-input {
+  width: 100%;
+  padding: 24rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background: #fff;
+  color: #333;
+  line-height: 1.5;
+  height: auto;
+}
+
+/* 输入框 placeholder 样式 */
+.form-input::-webkit-input-placeholder {
+  color: #999;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 40rpx;
+  background-color: #667eea;
+  color: white;
+  border-radius: 10rpx;
+  padding: 24rpx;
+  text-align: center;
+  font-size: 32rpx;
+  border: none;
+}

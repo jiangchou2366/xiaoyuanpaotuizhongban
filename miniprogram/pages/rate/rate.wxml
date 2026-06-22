@@ -1,0 +1,61 @@
+<wxs module="utils">
+var isSelected = function(selectedTags, tag) {
+  for (var i = 0; i < selectedTags.length; i++) {
+    if (selectedTags[i] === tag) {
+      return true;
+    }
+  }
+  return false;
+};
+
+module.exports = {
+  isSelected: isSelected
+};
+</wxs>
+
+<view class="container">
+  <view class="card">
+    <view class="order-title">订单：{{orderTitle}}</view>
+    
+    <view class="form-item">
+      <text class="form-label">评分</text>
+      <view class="rating-stars">
+        <view 
+          wx:for="{{[1,2,3,4,5]}}" 
+          wx:key="*this" 
+          class="star {{rating >= item ? 'active' : ''}}" 
+          bindtap="handleRating" 
+          data-rating="{{item}}">
+          ★
+        </view>
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">评价内容</text>
+      <textarea 
+        class="form-textarea" 
+        placeholder="请输入评价内容..." 
+        value="{{comment}}" 
+        bindinput="onCommentInput" 
+        maxlength="200"/>
+      <view class="char-count">{{comment.length}}/200</view>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">标签（可选）</text>
+      <view class="tags">
+        <view 
+          wx:for="{{tagList}}" 
+          wx:key="*this" 
+          class="tag {{utils.isSelected(selectedTags, item) ? 'active' : ''}}" 
+          bindtap="toggleTag" 
+          data-tag="{{item}}">
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <button class="btn-primary" bindtap="submitRating">提交评价</button>
+  </view>
+</view>

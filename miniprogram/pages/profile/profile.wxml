@@ -1,0 +1,32 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view class="user-header">
+      <view class="avatar">{{userInfo.nickname ? userInfo.nickname.charAt(0) : '用'}}</view>
+      <view class="user-info">
+        <text class="nickname">{{userInfo.nickname || '未设置昵称'}}</text>
+        <text class="phone">{{userInfo.phone}}</text>
+      </view>
+    </view>
+    
+    <view class="balance-info">
+      <text class="balance-label">账户余额</text>
+      <text class="balance-value">¥ {{userInfo.balance || 0}}</text>
+    </view>
+    
+    <button class="btn-primary" bindtap="handleRecharge">充值</button>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-list">
+    <view class="menu-item card" bindtap="showAbout">
+      <text class="menu-title">📖 关于系统</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    
+    <view class="menu-item card" bindtap="handleLogout">
+      <text class="menu-title text-danger">🚪 退出登录</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

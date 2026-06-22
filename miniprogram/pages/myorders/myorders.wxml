@@ -1,0 +1,120 @@
+<view class="container">
+  <!-- 标签切换 -->
+  <view class="tabs">
+    <view class="tab {{activeTab === 'published' ? 'active' : ''}}" bindtap="switchTab" data-tab="published">
+      我发布的
+    </view>
+    <view class="tab {{activeTab === 'accepted' ? 'active' : ''}}" bindtap="switchTab" data-tab="accepted">
+      我接的
+    </view>
+  </view>
+
+  <!-- 我发布的订单 -->
+  <view wx:if="{{activeTab === 'published'}}">
+    <view class="order-card card" wx:for="{{publishedOrders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-title">{{item.title}}</text>
+        <view class="status-tag {{util.getStatusClass(item.status)}}">{{item.status}}</view>
+      </view>
+      
+      <view class="order-type">{{item.order_type}}</view>
+      <view class="order-desc">{{item.description}}</view>
+      
+      <view class="order-address">
+        <text>📍 {{item.pickup_address}} → {{item.delivery_address}}</text>
+      </view>
+      
+      <view class="reward">💰 {{item.reward}} 元</view>
+      
+      <view wx:if="{{item.receiver_phone}}" class="receiver-info">
+        <text>📞 接单人：{{item.receiver_phone}}</text>
+      </view>
+      
+      <button 
+        wx:if="{{item.status === '已接单' || item.status === '进行中'}}" 
+        class="btn-success" 
+        bindtap="handleComplete" 
+        data-id="{{item.id}}">
+        确认完成
+      </button>
+      
+      <button 
+        wx:if="{{item.status === '已完成' && !item.rating_id}}" 
+        class="btn-primary" 
+        bindtap="handleRate" 
+        data-id="{{item.id}}" 
+        data-title="{{item.title}}">
+        评价订单
+      </button>
+      
+      <button 
+        wx:if="{{item.status === '已完成'}}" 
+        class="btn-secondary" 
+        bindtap="handleViewRating" 
+        data-id="{{item.id}}"
+        style="margin-top:10px;">
+        查看评价
+      </button>
+      
+      <view wx:if="{{item.status === '已完成' && item.rating_id}}" style="margin-top:10px;color:#67c23a;font-size:24rpx;">
+        ✅ 已评价
+      </view>
+    </view>
+
+    <view wx:if="{{publishedOrders.length === 0}}" class="empty-tip">
+      <text>暂无订单</text>
+    </view>
+  </view>
+
+  <!-- 我接的订单 -->
+  <view wx:if="{{activeTab === 'accepted'}}">
+    <view class="order-card card" wx:for="{{acceptedOrders}}" wx:key="id">
+      <view class="order-header">
+        <text class="order-title">{{item.title}}</text>
+        <view class="status-tag {{util.getStatusClass(item.status)}}">{{item.status}}</view>
+      </view>
+      
+      <view class="order-type">{{item.order_type}}</view>
+      <view class="order-desc">{{item.description}}</view>
+      
+      <view class="order-address">
+        <text>📍 {{item.pickup_address}} → {{item.delivery_address}}</text>
+      </view>
+      
+      <view class="reward">💰 {{item.reward}} 元</view>
+      
+      <view class="publisher-info">
+        <text>📞 发布人：{{item.publisher_phone}}</text>
+      </view>
+      
+      <button 
+        wx:if="{{item.status === '已接单'}}" 
+        class="btn-primary" 
+        bindtap="handleStart" 
+        data-id="{{item.id}}">
+        开始跑腿
+      </button>
+      
+      <button 
+        wx:if="{{item.status === '进行中'}}" 
+        class="btn-success" 
+        bindtap="handleFinish" 
+        data-id="{{item.id}}">
+        完成订单
+      </button>
+      
+      <button 
+        wx:if="{{item.status === '已完成'}}" 
+        class="btn-secondary" 
+        bindtap="handleViewRating" 
+        data-id="{{item.id}}"
+        style="margin-top:10px;">
+        查看评价
+      </button>
+    </view>
+
+    <view wx:if="{{acceptedOrders.length === 0}}" class="empty-tip">
+      <text>暂无订单</text>
+    </view>
+  </view>
+</view>

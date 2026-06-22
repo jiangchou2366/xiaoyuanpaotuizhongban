@@ -1,0 +1,42 @@
+<view class="container">
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">订单类型</text>
+      <picker mode="selector" range="{{orderTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+        <view class="picker">{{orderTypes[typeIndex]}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">订单标题</text>
+      <input class="form-input" placeholder="例如：帮忙取个快递" value="{{formData.title}}" bindinput="onInput" data-field="title"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">详细描述</text>
+      <textarea class="form-textarea" placeholder="详细描述订单内容" value="{{formData.description}}" bindinput="onInput" data-field="description" maxlength="500"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">取件地址</text>
+      <input class="form-input" placeholder="取件地址" value="{{formData.pickup_address}}" bindinput="onInput" data-field="pickup_address"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">送达地址</text>
+      <input class="form-input" placeholder="送达地址" value="{{formData.delivery_address}}" bindinput="onInput" data-field="delivery_address"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">报酬（元）</text>
+      <input class="form-input" type="digit" placeholder="5" value="{{formData.reward}}" bindinput="onInput" data-field="reward"/>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">备注（选填）</text>
+      <input class="form-input" placeholder="选填" value="{{formData.remark}}" bindinput="onInput" data-field="remark"/>
+    </view>
+
+    <button class="btn-primary" bindtap="handlePublish">发布订单</button>
+  </view>
+</view>

@@ -1,0 +1,120 @@
+/* 全局样式 */
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system-font, "Helvetica Neue", sans-serif;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: #667eea;
+  color: white;
+  border-radius: 10rpx;
+  padding: 24rpx;
+  text-align: center;
+  font-size: 32rpx;
+}
+
+.btn-success {
+  background-color: #67c23a;
+  color: white;
+  border-radius: 10rpx;
+  padding: 24rpx;
+  text-align: center;
+  font-size: 32rpx;
+}
+
+.btn-danger {
+  background-color: #f56c6c;
+  color: white;
+  border-radius: 10rpx;
+  padding: 24rpx;
+  text-align: center;
+  font-size: 32rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 表单样式 */
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 28rpx;
+}
+
+/* 状态标签 */
+.status-tag {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+}
+
+.status-pending {
+  background-color: #fef0f0;
+  color: #f56c6c;
+}
+
+.status-accepted {
+  background-color: #f0f9ff;
+  color: #409eff;
+}
+
+.status-inprogress {
+  background-color: #fff7e6;
+  color: #e6a23c;
+}
+
+.status-completed {
+  background-color: #f0f9f0;
+  color: #67c23a;
+}
+
+.status-cancelled {
+  background-color: #f5f5f5;
+  color: #909399;
+}
+
+/* 文本样式 */
+.text-primary {
+  color: #667eea;
+}
+
+.text-success {
+  color: #67c23a;
+}
+
+.text-danger {
+  color: #f56c6c;
+}
+
+.text-gray {
+  color: #909399;
+}
+
+.text-bold {
+  font-weight: bold;
+}

@@ -1,0 +1,44 @@
+<view class="login-container">
+  <view class="header">
+    <text class="title">🏃 校园跑腿系统</text>
+  </view>
+
+  <view class="tabs">
+    <view class="tab {{activeTab === 'login' ? 'active' : ''}}" bindtap="switchTab" data-tab="login">
+      登录
+    </view>
+    <view class="tab {{activeTab === 'register' ? 'active' : ''}}" bindtap="switchTab" data-tab="register">
+      注册
+    </view>
+  </view>
+
+  <!-- 登录表单 -->
+  <view class="form-container" wx:if="{{activeTab === 'login'}}">
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" value="{{loginPhone}}" bindinput="onLoginPhoneInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input class="form-input" type="password" placeholder="请输入密码" value="{{loginPassword}}" bindinput="onLoginPasswordInput"/>
+    </view>
+    <button class="btn-primary" bindtap="handleLogin">登录</button>
+  </view>
+
+  <!-- 注册表单 -->
+  <view class="form-container" wx:if="{{activeTab === 'register'}}">
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" type="number" maxlength="11" placeholder="请输入手机号" value="{{regPhone}}" bindinput="onRegPhoneInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input class="form-input" type="password" placeholder="至少6位" value="{{regPassword}}" bindinput="onRegPasswordInput"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input class="form-input" type="text" placeholder="请输入昵称" value="{{regNickname}}" bindinput="onRegNicknameInput"/>
+    </view>
+    <button class="btn-primary" bindtap="handleRegister">注册</button>
+  </view>
+</view>

@@ -1,0 +1,93 @@
+.tabs {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: white;
+  margin-bottom: 20rpx;
+}
+
+.tab {
+  flex: 1;
+  padding: 20rpx;
+  background: #f0f0f0;
+  text-align: center;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+.tab.active {
+  background: #667eea;
+  color: white;
+  font-weight: bold;
+}
+
+.order-card {
+  margin: 0 20rpx 20rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.order-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.order-type {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  background: #f0f0f0;
+  color: #666;
+  border-radius: 6rpx;
+  font-size: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.order-desc {
+  font-size: 28rpx;
+  color: #666;
+  margin: 15rpx 0;
+  line-height: 1.6;
+}
+
+.order-address {
+  font-size: 26rpx;
+  color: #999;
+  margin: 15rpx 0;
+}
+
+.reward {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #f56c6c;
+  margin: 15rpx 0;
+}
+
+.receiver-info, .publisher-info {
+  font-size: 26rpx;
+  color: #409eff;
+  margin: 15rpx 0;
+}
+
+.btn-primary, .btn-success, .btn-secondary {
+  margin-top: 20rpx;
+}
+
+.btn-secondary {
+  background: #909399 !important;
+  color: white !important;
+  border: none !important;
+}
+
+.empty-tip {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
